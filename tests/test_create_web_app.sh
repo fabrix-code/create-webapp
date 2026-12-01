@@ -111,7 +111,7 @@ run_list() {
 create_mock_browser
 create_mock_curl
 
-"$SCRIPT" --help | grep -Fq 'Uso:' || fail 'a ajuda não foi exibida'
+"$SCRIPT" --help | grep -Fq 'Usage:' || fail 'a ajuda não foi exibida'
 expected_version=$(sed -n 's/^readonly VERSION="\(.*\)"$/\1/p' "$SCRIPT")
 [[ -n "$expected_version" ]] || fail 'não foi possível ler a VERSION do script'
 [[ "$("$SCRIPT" --version)" == "create-webapp $expected_version" ]] || fail 'a versão não foi exibida corretamente'
@@ -126,7 +126,7 @@ run_script --url=https://www.example.com/path
 desktop_file=$(find "$TEST_DIR/data/applications" -name '*.desktop' -print -quit)
 [[ -n "$desktop_file" ]] || fail 'o arquivo .desktop não foi criado'
 assert_contains 'Name=Example.com' "$desktop_file"
-assert_contains 'Comment=Web app para www.example.com' "$desktop_file"
+assert_contains 'Comment=Web app for www.example.com' "$desktop_file"
 assert_contains 'Exec='"$TEST_DIR"'/bin/google-chrome --app="https://www.example.com/path"' "$desktop_file"
 assert_contains 'Icon=web-browser' "$desktop_file"
 [[ "$(tail -c $(( ${#INSTALLER_MARKER} + 2 )) "$desktop_file")" == $'\n\n'"$INSTALLER_MARKER" ]] || fail 'o marcador não é o último conteúdo do arquivo'
@@ -217,7 +217,7 @@ run_remove() {
 remove_data="$TEST_DIR/remove-data"
 setup_remove_data "$remove_data"
 remove_output=$(run_remove "$remove_data" 2)
-grep -Fq 'Web app removido: Beta App' <<<"$remove_output" || fail 'o remove por ID não confirmou a remoção'
+grep -Fq 'Webapp removed: Beta App' <<<"$remove_output" || fail 'o remove por ID não confirmou a remoção'
 [[ ! -e "$remove_data/applications/beta.desktop" ]] || fail 'o lançador do remove por ID não foi excluído'
 [[ ! -e "$remove_data/icons/webapps/beta.png" ]] || fail 'o ícone do remove por ID não foi excluído'
 remaining_remove_list=$(PATH="$TEST_DIR/bin:$PATH" XDG_DATA_HOME="$remove_data" "$SCRIPT" list)

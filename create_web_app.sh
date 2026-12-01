@@ -4,7 +4,7 @@
 
 set -euo pipefail
 
-readonly VERSION="0.1.0"
+readonly VERSION="0.1.1"
 readonly PROGRAM_NAME="${0##*/}"
 readonly DATA_HOME="${XDG_DATA_HOME:-"$HOME/.local/share"}"
 readonly APPLICATIONS_DIR="$DATA_HOME/applications"
@@ -21,21 +21,21 @@ BROWSER_ARGS=()
 
 usage() {
   cat <<EOF
-Uso: $PROGRAM_NAME [list|--url=URL] [--title=TÍTULO] [--desc=DESCRIÇÃO] [--icon=URL|CAMINHO] [--help] [--version]
+Usage: $PROGRAM_NAME [list|--url=URL] [--title=NAME] [--desc=DESCRIPTION] [--icon=URL|PATH] [--help] [--version]
 
-Cria um web app do Google Chrome ou Chromium no menu do sistema.
+Creates a Google Chrome or Chromium web app launcher in the system menu.
 
-Opções:
-  --url=URL             URL http(s) a abrir. Se omitida, inicia modo interativo.
-  --title=TÍTULO        Nome exibido no menu. O padrão é o nome do domínio.
-  --desc=DESCRIÇÃO      Descrição exibida pelo sistema. O padrão identifica o domínio.
-  --icon=URL|CAMINHO    URL http(s) ou caminho de um arquivo de ícone.
-  --help                Exibe esta ajuda.
-  --version             Exibe a versão do programa.
-  list                  Lista os web apps Chrome/Chromium instalados.
-  remove [ID]           Remove um web app da listagem; sem ID, pergunta.
+Options:
+  --url=URL             http(s) URL to open. If omitted, starts interactive mode.
+  --title=NAME          Name shown in the menu. Defaults to the domain name.
+  --desc=DESCRIPTION    Description shown by the system. Defaults to the domain.
+  --icon=URL|PATH       http(s) URL or path to an icon file.
+  --help                Show this help.
+  --version             Show the program version.
+  list                  List installed Chrome/Chromium web apps.
+  remove [ID]           Remove a web app from the list; asks for the ID if omitted.
 
-Exemplos:
+Examples:
   $PROGRAM_NAME --url=https://mail.google.com --title=Gmail
   $PROGRAM_NAME list
   $PROGRAM_NAME remove 2
@@ -96,16 +96,16 @@ remove_web_app() {
 
   collect_web_apps
   if ((${#WEBAPP_FILES[@]} == 0)); then
-    die "nenhum web app Chrome/Chromium encontrado."
+    die "no Chrome/Chromium web app found."
   fi
 
   if [[ -z "$selection" ]]; then
     list_web_apps
-    read -r -p "ID do web app a remover: " selection || die "não foi possível ler o ID."
+    read -r -p "ID of the web app to remove: " selection || die "could not read the ID."
   fi
 
-  [[ "$selection" =~ ^[1-9][0-9]*$ ]] || die "informe um ID válido da listagem."
-  ((selection <= ${#WEBAPP_FILES[@]})) || die "ID fora da listagem: $selection"
+  [[ "$selection" =~ ^[1-9][0-9]*$ ]] || die "provide a valid ID from the list."
+  ((selection <= ${#WEBAPP_FILES[@]})) || die "ID not in the list: $selection"
 
   desktop_file=${WEBAPP_FILES[selection - 1]}
   app_name=${WEBAPP_NAMES[selection - 1]}
@@ -120,12 +120,12 @@ remove_web_app() {
     update-desktop-database "$APPLICATIONS_DIR" >/dev/null 2>&1 || true
   fi
 
-  printf 'Web app removido: %s\n' "$app_name"
-  printf 'Lançador: %s\n' "$desktop_file"
+  printf 'Webapp removed: %s\n' "$app_name"
+  printf 'Launcher: %s\n' "$desktop_file"
 }
 
 die() {
-  printf 'Erro: %s\n' "$*" >&2
+  printf 'Error: %s\n' "$*" >&2
   exit 1
 }
 
@@ -402,13 +402,13 @@ store_icon() {
 }
 
 if (($# > 0)) && [[ "$1" == "list" ]]; then
-  (($# == 1)) || die "o subcomando list não aceita argumentos."
+  (($# == 1)) || die "the list subcommand does not take arguments."
   list_web_apps
   exit 0
 fi
 
 if (($# > 0)) && [[ "$1" == "remove" ]]; then
-  (($# <= 2)) || die "uso: $PROGRAM_NAME remove [ID]"
+  (($# <= 2)) || die "usage: $PROGRAM_NAME remove [ID]"
   if (($# == 2)); then
     remove_web_app "$2"
   else
@@ -440,7 +440,7 @@ while (($#)); do
       exit 0
       ;;
     *)
-      die "opção desconhecida: $1 (use --help para ver as opções)"
+      die "unknown option: $1 (use --help to see the options)"
       ;;
   esac
   shift
@@ -448,32 +448,32 @@ done
 
 if [[ -z "$URL" ]]; then
   INTERACTIVE=true
-  read -r -p "URL do site: " URL || die "não foi possível ler a URL."
+  read -r -p "App Url: " URL || die "could not read the URL."
 fi
 
-validate_url "$URL" || die "informe uma URL http:// ou https:// válida."
+validate_url "$URL" || die "provide a valid http:// or https:// URL."
 
 HOST=$(url_host "$URL")
-[[ -n "$HOST" ]] || die "não foi possível identificar o domínio da URL."
+[[ -n "$HOST" ]] || die "could not identify the URL domain."
 DEFAULT_TITLE=$(default_title "$HOST")
 
 if "$INTERACTIVE" && [[ -z "$TITLE" ]]; then
-  read -r -p "Título do aplicativo [$DEFAULT_TITLE]: " TITLE || die "não foi possível ler o título."
+  read -r -p "App name [\"$DEFAULT_TITLE\"]: " TITLE || die "could not read the name."
 fi
 TITLE=${TITLE:-"$DEFAULT_TITLE"}
-[[ "$TITLE" != *$'\n'* && "$TITLE" != *$'\r'* ]] || die "o título não pode conter quebras de linha."
+[[ "$TITLE" != *$'\n'* && "$TITLE" != *$'\r'* ]] || die "the name cannot contain line breaks."
 
 if "$INTERACTIVE" && [[ -z "$DESCRIPTION" ]]; then
-  read -r -p "Descrição [$HOST]: " DESCRIPTION || die "não foi possível ler a descrição."
+  read -r -p "App description [\"$HOST\"]: " DESCRIPTION || die "could not read the description."
 fi
-DESCRIPTION=${DESCRIPTION:-"Web app para $HOST"}
-[[ "$DESCRIPTION" != *$'\n'* && "$DESCRIPTION" != *$'\r'* ]] || die "a descrição não pode conter quebras de linha."
+DESCRIPTION=${DESCRIPTION:-"Web app for $HOST"}
+[[ "$DESCRIPTION" != *$'\n'* && "$DESCRIPTION" != *$'\r'* ]] || die "the description cannot contain line breaks."
 
 if "$INTERACTIVE" && [[ -z "$ICON" ]]; then
-  read -r -p "Ícone (URL ou caminho local, opcional): " ICON || die "não foi possível ler o ícone."
+  read -r -p "App icon [URL for download or image file path to copy. Empty for system default.]: " ICON || die "could not read the icon."
 fi
 
-find_browser || die "Google Chrome ou Chromium não foi encontrado no PATH nem instalado via Flatpak."
+find_browser || die "Google Chrome or Chromium was not found in PATH nor installed via Flatpak."
 APP_ID="webapp-$(slugify "$HOST")-$(url_hash "$URL")"
 DESKTOP_FILE="$APPLICATIONS_DIR/$APP_ID.desktop"
 ICON_TARGET=""
@@ -486,16 +486,16 @@ if [[ -n "$ICON" ]]; then
   trap 'rm -f "$ICON_TEMP"' EXIT
 
   if [[ "$ICON" =~ ^https?:// ]]; then
-    fetch_url "$ICON" "$ICON_TEMP" || die "não foi possível baixar o ícone: $ICON"
+    fetch_url "$ICON" "$ICON_TEMP" || die "could not download the icon: $ICON"
   else
     if [[ "$ICON" == "~/"* ]]; then
       ICON="$HOME/${ICON:2}"
     fi
-    [[ -f "$ICON" && -r "$ICON" ]] || die "o ícone local não existe ou não pode ser lido: $ICON"
+    [[ -f "$ICON" && -r "$ICON" ]] || die "the local icon does not exist or cannot be read: $ICON"
     cp "$ICON" "$ICON_TEMP"
   fi
 
-  store_icon "$ICON_TEMP" "$ICON" || die "o arquivo informado não é um ícone utilizável: $ICON"
+  store_icon "$ICON_TEMP" "$ICON" || die "the given file is not a usable icon: $ICON"
   trap - EXIT
 else
   mapfile -t FAVICON_URLS < <(favicon_candidates "$URL")
@@ -518,7 +518,7 @@ else
       "$ICONS_DIR/$APP_ID".jpg \
       "$ICONS_DIR/$APP_ID".jpeg \
       "$ICONS_DIR/$APP_ID".gif
-    printf 'Aviso: favicon não encontrado; será usado o ícone padrão do sistema.\n' >&2
+    printf 'Warning: favicon not found; using the system default icon.\n' >&2
   fi
 fi
 
@@ -553,5 +553,7 @@ if command -v update-desktop-database >/dev/null 2>&1; then
   update-desktop-database "$APPLICATIONS_DIR" >/dev/null 2>&1 || true
 fi
 
-printf 'Web app criado: %s\n' "$TITLE"
-printf 'Lançador: %s\n' "$DESKTOP_FILE"
+printf 'Webapp created successfully.\n'
+printf '> Name: %s\n' "$TITLE"
+printf '> Launcher: %s\n' "$DESKTOP_FILE"
+printf '\nThanks for using create-webapp (%s). It'\''s free and open source. Enjoy!\n' "$VERSION"

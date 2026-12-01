@@ -5,6 +5,15 @@ Todas as mudanças relevantes deste projeto são documentadas neste arquivo.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [0.1.1] - 2026-12-01
+
+### Alterado
+
+- Mensagens de saída, prompts, ajuda e erros traduzidos para o inglês.
+- Mensagem final agora mostra nome, lançador e a versão do programa.
+- Descrição padrão do campo `Comment` passou de `Web app para <domínio>` para
+  `Web app for <domínio>`.
+
 ## [0.1.0] - 2026-12-01
 
 ### Adicionado
@@ -21,4 +30,5 @@ e o projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Subcomando `remove` para excluir um web app e o ícone associado.
 - Flag `--version`.
 
+[0.1.1]: https://github.com/fabrix-code/create-webapp/releases/tag/v0.1.1
 [0.1.0]: https://github.com/fabrix-code/create-webapp/releases/tag/v0.1.0

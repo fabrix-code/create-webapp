@@ -75,7 +75,7 @@ interativo), o nome exibido no menu será o domínio da URL, sem o prefixo
 | --- | --- |
 | `--url=URL` | URL `http://` ou `https://` do site. |
 | `--title=TÍTULO` | Nome exibido para o aplicativo. O padrão é o domínio. |
-| `--desc=DESCRIÇÃO` | Conteúdo do campo `Comment`. O padrão é `Web app para <domínio>`. |
+| `--desc=DESCRIÇÃO` | Conteúdo do campo `Comment`. O padrão é `Web app for <domínio>`. |
 | `--icon=URL\|CAMINHO` | URL `http(s)` ou caminho local para um ícone. Tem prioridade sobre a descoberta automática. |
 | `--help` | Mostra a ajuda do script. |
 | `--version` | Mostra a versão do programa. |
