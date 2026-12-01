@@ -4,7 +4,7 @@
 
 set -euo pipefail
 
-readonly VERSION="0.1.1"
+readonly VERSION="0.2.0"
 readonly PROGRAM_NAME="${0##*/}"
 readonly DATA_HOME="${XDG_DATA_HOME:-"$HOME/.local/share"}"
 readonly APPLICATIONS_DIR="$DATA_HOME/applications"

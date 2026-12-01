@@ -4,7 +4,7 @@
 #
 # Uso:
 #   curl -fsSL https://raw.githubusercontent.com/fabrix-code/create-webapp/main/install.sh | bash
-#   curl -fsSL ... | bash -s -- --version=v0.1.1 --install-dir="$HOME/.local/bin" --export-path
+#   curl -fsSL ... | bash -s -- --version=v0.2.0 --install-dir="$HOME/.local/bin" --export-path
 
 set -euo pipefail
 umask 077

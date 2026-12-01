@@ -46,7 +46,7 @@ Para passar opções pelo `curl`:
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/fabrix-code/create-webapp/main/install.sh |
-  bash -s -- --version=v0.1.1 --install-dir="$HOME/.local/bin" --export-path
+  bash -s -- --version=v0.2.0 --install-dir="$HOME/.local/bin" --export-path
 ```
 
 Para rodar direto do código-fonte, use `./create_web_app.sh` (veja [Uso](#uso)).

@@ -7,6 +7,8 @@ e o projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
 ## [Não lançado]
 
+## [0.2.0] - 2026-12-01
+
 ### Adicionado
 
 - Script `install.sh` para instalar o executável direto de uma release do
@@ -39,5 +41,6 @@ e o projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 - Subcomando `remove` para excluir um web app e o ícone associado.
 - Flag `--version`.
 
+[0.2.0]: https://github.com/fabrix-code/create-webapp/releases/tag/v0.2.0
 [0.1.1]: https://github.com/fabrix-code/create-webapp/releases/tag/v0.1.1
 [0.1.0]: https://github.com/fabrix-code/create-webapp/releases/tag/v0.1.0
