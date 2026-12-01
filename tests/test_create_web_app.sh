@@ -112,6 +112,9 @@ create_mock_browser
 create_mock_curl
 
 "$SCRIPT" --help | grep -Fq 'Uso:' || fail 'a ajuda não foi exibida'
+expected_version=$(sed -n 's/^readonly VERSION="\(.*\)"$/\1/p' "$SCRIPT")
+[[ -n "$expected_version" ]] || fail 'não foi possível ler a VERSION do script'
+[[ "$("$SCRIPT" --version)" == "create-webapp $expected_version" ]] || fail 'a versão não foi exibida corretamente'
 empty_list=$(run_list)
 [[ "$empty_list" == $'\nApps installed with create-webapp are marked with "*".' ]] || fail 'a listagem vazia está incorreta'
 

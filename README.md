@@ -18,6 +18,24 @@ O projeto usa o padrão XDG e não requer privilégios de administrador.
 - opcionalmente, ImageMagick (`magick` ou `convert`) para converter arquivos
   ICO em PNG.
 
+## Instalação
+
+Baixe o pacote da última release, extraia e instale no `PATH`:
+
+```bash
+curl -fsSLO https://github.com/fabrix-code/create-webapp/releases/latest/download/create-webapp.tar.gz
+curl -fsSLO https://github.com/fabrix-code/create-webapp/releases/latest/download/SHA256SUMS
+grep ' create-webapp.tar.gz$' SHA256SUMS | sha256sum -c -
+tar -xzf create-webapp.tar.gz
+install -m 0755 create-webapp-bash-*/create-webapp ~/.local/bin/create-webapp
+```
+
+O pacote preserva a permissão de execução. Para fixar uma versão específica, use
+`https://github.com/fabrix-code/create-webapp/releases/download/v0.1.0/create-webapp-bash-0.1.0.tar.gz`.
+Cada release publica um `SHA256SUMS` com os checksums de todos os artefatos.
+
+Para rodar direto do código-fonte, use `./create_web_app.sh` (veja [Uso](#uso)).
+
 ## Uso
 
 Torne o script executável:
@@ -60,6 +78,7 @@ interativo), o nome exibido no menu será o domínio da URL, sem o prefixo
 | `--desc=DESCRIÇÃO` | Conteúdo do campo `Comment`. O padrão é `Web app para <domínio>`. |
 | `--icon=URL\|CAMINHO` | URL `http(s)` ou caminho local para um ícone. Tem prioridade sobre a descoberta automática. |
 | `--help` | Mostra a ajuda do script. |
+| `--version` | Mostra a versão do programa. |
 
 ## Listar web apps
 

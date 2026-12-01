@@ -4,6 +4,7 @@
 
 set -euo pipefail
 
+readonly VERSION="0.1.0"
 readonly PROGRAM_NAME="${0##*/}"
 readonly DATA_HOME="${XDG_DATA_HOME:-"$HOME/.local/share"}"
 readonly APPLICATIONS_DIR="$DATA_HOME/applications"
@@ -20,7 +21,7 @@ BROWSER_ARGS=()
 
 usage() {
   cat <<EOF
-Uso: $PROGRAM_NAME [list|--url=URL] [--title=TÍTULO] [--desc=DESCRIÇÃO] [--icon=URL|CAMINHO] [--help]
+Uso: $PROGRAM_NAME [list|--url=URL] [--title=TÍTULO] [--desc=DESCRIÇÃO] [--icon=URL|CAMINHO] [--help] [--version]
 
 Cria um web app do Google Chrome ou Chromium no menu do sistema.
 
@@ -30,6 +31,7 @@ Opções:
   --desc=DESCRIÇÃO      Descrição exibida pelo sistema. O padrão identifica o domínio.
   --icon=URL|CAMINHO    URL http(s) ou caminho de um arquivo de ícone.
   --help                Exibe esta ajuda.
+  --version             Exibe a versão do programa.
   list                  Lista os web apps Chrome/Chromium instalados.
   remove [ID]           Remove um web app da listagem; sem ID, pergunta.
 
@@ -431,6 +433,10 @@ while (($#)); do
       ;;
     --help)
       usage
+      exit 0
+      ;;
+    --version)
+      printf 'create-webapp %s\n' "$VERSION"
       exit 0
       ;;
     *)
