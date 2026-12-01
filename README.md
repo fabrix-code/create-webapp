@@ -20,19 +20,34 @@ O projeto usa o padrão XDG e não requer privilégios de administrador.
 
 ## Instalação
 
-Baixe o pacote da última release, extraia e instale no `PATH`:
+Instale no diretório atual com:
 
 ```bash
-curl -fsSLO https://github.com/fabrix-code/create-webapp/releases/latest/download/create-webapp.tar.gz
-curl -fsSLO https://github.com/fabrix-code/create-webapp/releases/latest/download/SHA256SUMS
-grep ' create-webapp.tar.gz$' SHA256SUMS | sha256sum -c -
-tar -xzf create-webapp.tar.gz
-install -m 0755 create-webapp-bash-*/create-webapp ~/.local/bin/create-webapp
+curl -fsSL https://raw.githubusercontent.com/fabrix-code/create-webapp/main/install.sh | bash
 ```
 
-O pacote preserva a permissão de execução. Para fixar uma versão específica, use
-`https://github.com/fabrix-code/create-webapp/releases/download/v0.1.0/create-webapp-bash-0.1.0.tar.gz`.
-Cada release publica um `SHA256SUMS` com os checksums de todos os artefatos.
+O instalador baixa a release oficial do GitHub, confere o `SHA256SUMS` antes de
+extrair, copia o executável para o diretório atual e cria o lançador
+`fabrix-code_create-webapp.desktop` no menu do sistema. O lançador usa o caminho
+absoluto do executável e funciona mesmo sem `--export-path`. O instalador não usa
+`sudo` e se recusa a rodar como root.
+
+Todas as opções são opcionais:
+
+| Opção | Descrição |
+| --- | --- |
+| `--version=latest\|vX.Y.Z` | Release a instalar. Padrão: `latest`. |
+| `--install-dir=PATH` | Diretório do executável. Padrão: diretório atual. |
+| `--export-path` | Tenta criar um link simbólico em um diretório do `PATH`. Sem um diretório gravável, oferece adicionar o diretório de instalação ao profile do shell, mostrando o caminho antes de confirmar. |
+| `--icon=URL\|PATH` | Imagem baixada ou arquivo local usado como ícone do aplicativo. |
+| `--silent` | Não produz saída. Continua tentando o link simbólico, mas não altera o `PATH` do usuário. |
+
+Para passar opções pelo `curl`:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/fabrix-code/create-webapp/main/install.sh |
+  bash -s -- --version=v0.1.1 --install-dir="$HOME/.local/bin" --export-path
+```
 
 Para rodar direto do código-fonte, use `./create_web_app.sh` (veja [Uso](#uso)).
 

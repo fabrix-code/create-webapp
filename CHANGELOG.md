@@ -5,6 +5,15 @@ Todas as mudanças relevantes deste projeto são documentadas neste arquivo.
 O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/)
 e o projeto adota o [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [Não lançado]
+
+### Adicionado
+
+- Script `install.sh` para instalar o executável direto de uma release do
+  GitHub com `curl | bash`, com validação de checksum, instalação no diretório
+  atual, lançador no menu do sistema, ícone personalizado e exportação opcional
+  para o `PATH`.
+
 ## [0.1.1] - 2026-12-01
 
 ### Alterado
